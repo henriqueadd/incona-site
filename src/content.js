@@ -50,6 +50,8 @@ const video = (nome, alt, w, h) => ({ video: `${P}${nome}.mp4`, poster: `${P}${n
 const categories = [
   {
     slug: 'ferramentas', color: '#e8711c', ink: '#1c1208', object: 'obj-ferramentas',
+    // Marcas confirmadas pelo planejamento e pelas fotos da loja
+    brands: ['Tramontina', 'Vonder', 'Makita', 'Famastil', 'Cortag', 'Paceta'],
     menu: 'Ferramentas',
     icon: 'tool',
     title: 'Ferramentas e EPIs em Cotia | Incona',
@@ -72,6 +74,8 @@ const categories = [
   },
   {
     slug: 'jardinagem', color: '#2e7d32', ink: '#ffffff', object: 'obj-jardinagem',
+    // Marcas confirmadas pelo planejamento e pelas fotos da loja
+    brands: ['Tramontina', 'Vulcan'],
     menu: 'Jardinagem',
     icon: 'leaf',
     title: 'Jardinagem e Piscina em Cotia | Incona',
@@ -115,6 +119,8 @@ const categories = [
   },
   {
     slug: 'pintura', color: '#6f3c9a', ink: '#ffffff', object: 'obj-pintura',
+    // Marcas confirmadas pelo planejamento e pelas fotos da loja
+    brands: ['Coral', 'Eucatex', 'Vedacit', 'Viapol'],
     menu: 'Pintura',
     icon: 'brush',
     title: 'Tintas e Materiais para Pintura em Cotia | Incona',
@@ -138,6 +144,8 @@ const categories = [
   },
   {
     slug: 'eletrica', color: '#f5b700', ink: '#1f1600', object: 'obj-eletrica',
+    // Marcas confirmadas pelo planejamento e pelas fotos da loja
+    brands: ['Tramontina', 'Sil', 'Lorenzetti', 'Zagonel'],
     menu: 'Elétrica',
     icon: 'bolt',
     title: 'Materiais Elétricos em Cotia | Incona',
@@ -158,6 +166,8 @@ const categories = [
   },
   {
     slug: 'acabamento', color: '#a4532a', ink: '#ffffff', object: 'obj-acabamento',
+    // Marcas confirmadas pelo planejamento e pelas fotos da loja
+    brands: ['Roca', 'Celite', 'Logasa', 'Incepa', 'Rorato', 'Crismetal', 'MGM', 'Cozimax', 'Astra', 'Proex', 'Jap', 'Epex', 'Meu Rodapé'],
     menu: 'Acabamento',
     icon: 'tiles',
     title: 'Pisos, Louças e Acabamento em Cotia | Incona',
@@ -183,6 +193,8 @@ const categories = [
   },
   {
     slug: 'hidraulica', color: '#0e6f95', ink: '#ffffff', object: 'obj-hidraulica',
+    // Marcas confirmadas pelo planejamento e pelas fotos da loja
+    brands: ['Tigre', 'Krona', 'Estrela'],
     menu: 'Hidráulica',
     icon: 'drop',
     title: 'Materiais Hidráulicos em Cotia | Incona',
@@ -206,6 +218,8 @@ const categories = [
   },
   {
     slug: 'basico', color: '#5c666e', ink: '#ffffff', object: 'obj-basico',
+    // Marcas confirmadas pelo planejamento e pelas fotos da loja
+    brands: ['Concretblocos', 'Infibra'],
     menu: 'Básico',
     icon: 'brick',
     title: 'Materiais para Construção em Cotia | Incona',

@@ -277,6 +277,26 @@ ${ctaBand('Tem uma lista de materiais?', 'Envie pelo WhatsApp e nossa equipe con
   return layout({ depth: d, slug: '', title: home.title, description: home.description, body, active: '' });
 }
 
+// Marcas da categoria: logo quando temos o arquivo oficial (assets/marcas), senão o nome em destaque
+const brandByName = Object.fromEntries(brands.map((b) => [b.name.toLowerCase(), b]));
+function catBrands(c, d) {
+  if (!c.brands || !c.brands.length) return '';
+  const tiles = c.brands.map((name) => {
+    const b = brandByName[name.toLowerCase()];
+    return b
+      ? `<li class="brand${b.bg ? ' brand--filled' : ''}" style="--brand:${b.color}${b.bg ? `;--brand-bg:${b.bg}` : ''}"><span class="brand__logo"><img src="${rel(d)}assets/marcas/${b.logo}" alt="Logo ${esc(b.name)}" width="${b.w}" height="${b.h}" loading="lazy"></span><span class="brand__name">${esc(b.name)}</span></li>`
+      : `<li class="brand brand--text"><span class="brand__logo"><span class="brand__word">${esc(name)}</span></span><span class="brand__name">${esc(name)}</span></li>`;
+  }).join('');
+  return `
+<section class="section section--concrete cat-brands">
+  <div class="wrap">
+    <h2 class="section__title">Marcas de ${esc(c.menu.toLowerCase())} na Incona</h2>
+    <p class="section__sub">Algumas das marcas que você encontra nesta linha. Não achou a sua? Pergunte pelo WhatsApp.</p>
+    <ul class="brands">${tiles}</ul>
+  </div>
+</section>`;
+}
+
 // ---------- CATEGORIA ----------
 function buildCategory(c) {
   const d = 1;
@@ -328,6 +348,8 @@ function buildCategory(c) {
     </article>`).join('')}
   </div>
 </section>
+
+${catBrands(c, d)}
 
 ${ctaBand(c.closing.title, c.closing.text, c.closing.cta, c.whatsMsg, `<a class="btn btn--ghost-light btn--lg" href="${site.mapsUrl}" target="_blank" rel="noopener" data-track="map">${icon('pin')} Como chegar</a>`)}
 
