@@ -312,7 +312,7 @@ html.fade-js body.saindo { opacity: 0; }
 
 /* Foto de cada subdivisão (moldura de argamassa, como o muro) */
 .sub-photo { margin: 0; background: var(--argamassa); padding: 6px; align-self: start; }
-.sub-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.sub-photo img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
 
 /* Página de créditos */
 .credits { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
@@ -321,3 +321,20 @@ html.fade-js body.saindo { opacity: 0; }
 .credits strong { display: block; color: var(--marinho); margin-bottom: 4px; }
 .credits span { font-size: var(--step--1); color: var(--texto-suave); }
 @media (max-width: 520px) { .credits li { grid-template-columns: 80px 1fr; } .credits img { width: 80px; height: 60px; } }
+
+/* Sobre Nós: foto atual e linha do tempo da evolução da loja */
+.timeline { list-style: none; margin: 36px 0 0; padding: 0; position: relative; display: grid; gap: 0; }
+.timeline::before { content: ''; position: absolute; left: calc(40% + 20px); top: 0; bottom: 0; width: 4px; background: var(--azul); }
+.timeline__step { position: relative; display: grid; grid-template-columns: 40% 1fr; gap: 56px; align-items: center; padding: 22px 0; }
+.timeline__step::before { content: ''; position: absolute; left: calc(40% + 13px); top: 50%; width: 18px; height: 18px; margin-top: -9px; background: #fff; border: 4px solid var(--azul); }
+.timeline__step:last-child::before { background: var(--azul); }
+.timeline__step figure { margin: 0; background: var(--argamassa); padding: 6px; }
+.timeline__step img { width: 100%; height: auto; aspect-ratio: 25/16; object-fit: cover; }
+.timeline__phase { display: block; font: 700 var(--step--1) var(--display); color: var(--azul-texto); margin-bottom: 4px; }
+.timeline__text h3 { font-size: var(--step-2); margin-bottom: .35em; }
+.timeline__text p { margin: 0; color: var(--texto); max-width: 52ch; }
+@media (max-width: 760px) {
+  .timeline::before { left: 7px; }
+  .timeline__step { grid-template-columns: 1fr; gap: 14px; padding: 18px 0 18px 34px; }
+  .timeline__step::before { left: 0; top: 30px; margin-top: 0; }
+}

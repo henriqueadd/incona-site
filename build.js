@@ -362,7 +362,7 @@ function buildAbout() {
   </div>
 </section>
 <section class="section">
-  <div class="wrap split">
+  <div class="wrap">
     <div class="prose">
       <p>Nossa história começou muito ligada aos materiais básicos. Com o tempo, a loja cresceu, ampliou sua variedade e passou a acompanhar muito mais etapas da construção e da reforma. Hoje, você encontra ferramentas, jardinagem, utilidades domésticas, pintura, elétrica, acabamento, hidráulica e materiais básicos em um só lugar.</p>
       <p>Mas o crescimento não mudou aquilo que fez o nome Incona ser lembrado: o atendimento próximo. Aqui, você pode chegar com uma lista pronta ou com uma dúvida. Nossa equipe ajuda a encontrar o que precisa e a seguir para a próxima etapa da obra.</p>
@@ -370,14 +370,31 @@ function buildAbout() {
       <p class="signature">Incona. Do alicerce ao acabamento, sempre ao seu lado.</p>
       <a class="btn btn--wa btn--lg" href="${wa('Olá! Vim pelo site e gostaria de falar com a equipe da Incona.')}" target="_blank" rel="noopener" data-track="whatsapp" data-wa-context="sobre">${icon('whatsapp')} Fale com a nossa equipe</a>
     </div>
-    <div class="stack">
-      <img src="${photos.fachada2.src}" alt="${esc(photos.fachada2.alt)}" loading="lazy" width="750" height="516">
-      <img src="${photos.entrega.src}" alt="${esc(photos.entrega.alt)}" loading="lazy" width="750" height="516">
-      <img src="${photos.blocos.src}" alt="${esc(photos.blocos.alt)}" loading="lazy" width="750" height="516">
-    </div>
+  </div>
+</section>
+<section class="section section--concrete">
+  <div class="wrap">
+    <h2 class="section__title">Nossa evolução</h2>
+    <p class="section__sub">Da fábrica de artefatos à loja de hoje: cada fase acrescentou mais etapas da obra ao que a Incona oferece.</p>
+    <ol class="timeline">
+      ${[
+        { img: '1-artefatos', fase: 'O começo', t: 'Incona Artefatos', p: 'Tudo começou com os materiais básicos. Na Incona Artefatos, o pátio era tomado por blocos de concreto, e o foco eram blocos, tubos, lajes, mourões e outros artefatos de cimento.', alt: 'Antiga Incona Artefatos, com pátio cheio de blocos de concreto' },
+        { img: '2-primeira-loja', fase: 'A primeira loja', t: 'Uma loja na rodovia', p: 'A Incona ganhou sua loja na Rodovia Bunjiro Nakao, com a fachada azul e branca que os clientes de Cotia conhecem. Na porta, os primeiros expositores de telhas.', alt: 'Primeira loja da Incona, com fachada azul e branca e expositores de telhas' },
+        { img: '3-loja-cresce', fase: 'Mais variedade', t: 'A loja cresce com os clientes', p: 'A frente da loja passou a reunir telhas, carrinhos de mão, escadas, ferramentas, hidráulica e materiais de limpeza. Quem vinha buscar bloco já encontrava o que precisava para as próximas etapas.', alt: 'Loja da Incona com a frente repleta de telhas, carrinhos de mão, escadas e ferramentas' },
+        { img: '4-hoje', fase: 'Hoje', t: 'Do alicerce ao acabamento', p: 'Hoje a Incona ocupa um espaço muito maior, com pisos, acabamento e marcas parceiras na fachada. Ferramentas, jardinagem, utilidades domésticas, pintura, elétrica, hidráulica e materiais básicos em um só lugar.', alt: 'Fachada atual da Incona, ampla, com marcas parceiras e materiais expostos' },
+      ].map((s, i) => `
+      <li class="timeline__step">
+        <figure><img src="${rel(d)}assets/sobre/${s.img}.webp" alt="${esc(s.alt)}" loading="lazy" width="1000" height="640"></figure>
+        <div class="timeline__text">
+          <span class="timeline__phase">${i + 1}. ${s.fase}</span>
+          <h3>${s.t}</h3>
+          <p>${s.p}</p>
+        </div>
+      </li>`).join('')}
+    </ol>
   </div>
 </section>`;
-  return layout({ depth: d, slug: about.slug, title: about.title, description: about.description, body, active: about.slug, image: photos.fachada2.src });
+  return layout({ depth: d, slug: about.slug, title: about.title, description: about.description, body, active: about.slug, image: 'assets/sobre/4-hoje.webp' });
 }
 
 // ---------- FALE CONOSCO ----------
