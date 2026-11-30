@@ -461,10 +461,21 @@ function redirectPage(to) {
 }
 
 // ---------- ESCRITA ----------
+// Versão pelo conteúdo em toda imagem/vídeo/poster local (src="...assets/x" e poster="..."):
+// /assets/* fica 7 dias em cache, então trocar a foto mantendo o nome não chegava ao visitante.
+const assetHash = {};
+const versionAssets = (html) => html.replace(/\b(src|poster)="((?:\.\.\/|\.\/|\/)*assets\/[^"?#]+)"/g, (m, attr, url) => {
+  const file = path.join(__dirname, url.replace(/^(?:\.\.\/|\.\/|\/)+/, ''));
+  if (!(file in assetHash)) {
+    assetHash[file] = fs.existsSync(file) ? require('crypto').createHash('md5').update(fs.readFileSync(file)).digest('hex').slice(0, 8) : null;
+  }
+  return assetHash[file] ? `${attr}="${url}?v=${assetHash[file]}"` : m;
+});
+
 function write(rel, html) {
   const f = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, html);
+  fs.writeFileSync(f, rel.endsWith('.html') ? versionAssets(html) : html);
 }
 
 // Limpa o conteúdo de docs/ (mantém a pasta, que pode estar aberta por um servidor local).
