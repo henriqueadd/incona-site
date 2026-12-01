@@ -1,7 +1,7 @@
 // Gera o site estático a partir de src/content.js.  Uso: node build.js
 const fs = require('fs');
 const path = require('path');
-const { site, photos, categories, brands, home, about, contact, redirects } = require('./src/content');
+const { site, photos, categories, brands, home, about, contact, redirects, catBrandLogos } = require('./src/content');
 // Fotos ilustrativas das subdivisões ainda sem foto da loja (banco Pexels, uso comercial livre; créditos em /creditos/)
 const subPhotos = require('./src/fotos-categorias.json');
 
@@ -278,7 +278,7 @@ ${ctaBand('Tem uma lista de materiais?', 'Envie pelo WhatsApp e nossa equipe con
 }
 
 // Marcas da categoria: logo quando temos o arquivo oficial (assets/marcas), senão o nome em destaque
-const brandByName = Object.fromEntries(brands.map((b) => [b.name.toLowerCase(), b]));
+const brandByName = Object.fromEntries([...brands, ...catBrandLogos].map((b) => [b.name.toLowerCase(), b]));
 function catBrands(c, d) {
   if (!c.brands || !c.brands.length) return '';
   const tiles = c.brands.map((name) => {

@@ -51,7 +51,7 @@ const categories = [
   {
     slug: 'ferramentas', color: '#e8711c', ink: '#1c1208', object: 'obj-ferramentas',
     // Marcas confirmadas pelo planejamento e pelas fotos da loja
-    brands: ['Tramontina', 'Vonder', 'Makita', 'Famastil', 'Cortag', 'Paceta'],
+    brands: ['Tramontina', 'Vonder', 'Makita', 'Famastil', 'Cortag', 'Pacetta'],
     menu: 'Ferramentas',
     icon: 'tool',
     title: 'Ferramentas e EPIs em Cotia | Incona',
@@ -99,19 +99,18 @@ const categories = [
     menu: 'Utilidades Domésticas',
     icon: 'home',
     title: 'Utilidades Domésticas em Cotia | Incona',
-    description: 'Churrasco, cozinha, limpeza, pets e telas em Cotia. Utilidades domésticas para o dia a dia na Incona. Consulte nossa equipe pelo WhatsApp.',
-    summary: 'Produtos para churrasco, cozinha, limpeza, pets e diferentes necessidades da casa.',
+    description: 'Churrasco, cozinha, limpeza e telas em Cotia. Utilidades domésticas para o dia a dia na Incona. Consulte nossa equipe pelo WhatsApp.',
+    summary: 'Produtos para churrasco, cozinha, limpeza e diferentes necessidades da casa.',
     h1: 'Utilidades domésticas em Cotia',
     intro: [
       'A Incona não está presente só durante a obra.',
-      'Aqui você também encontra produtos para a casa, churrasco, limpeza, pets e outras necessidades do dia a dia.',
+      'Aqui você também encontra produtos para a casa, churrasco, limpeza e outras necessidades do dia a dia.',
       'Conheça algumas das linhas disponíveis e consulte nossa equipe para encontrar o que precisa.',
     ],
     sections: [
       { h2: 'Churrasco', lead: 'Para preparar o espaço e aproveitar os momentos ao redor da churrasqueira.', text: 'Encontre churrasqueiras externas e portáteis, jogos de facas e grelhas para diferentes necessidades.', items: ['Churrasqueiras externas', 'Churrasqueiras portáteis', 'Jogos de facas', 'Grelhas'] },
       { h2: 'Lar', lead: 'Produtos úteis para completar a cozinha e facilitar a rotina dentro de casa.', text: 'A linha inclui itens como jogo de copos, conjunto de panelas, chaleira elétrica e torradeira.', items: ['Jogo de copos', 'Conjunto de panelas', 'Chaleira elétrica', 'Torradeira'] },
       { h2: 'Produtos de Limpeza', lead: 'Da limpeza pesada à manutenção da casa, encontre produtos e acessórios para diferentes superfícies e tarefas.', text: 'Entre as opções estão limpa-pedras, alvejantes, água sanitária e mop.', items: ['Limpa-pedras', 'Alvejantes', 'Água sanitária', 'Mop'] },
-      { h2: 'Pet', lead: 'Também tem espaço para quem faz parte da casa.', text: 'Consulte itens como casinha, areia e coleiras para os pets.', items: ['Casinha', 'Areia', 'Coleiras'] },
       { h2: 'Telas', lead: 'Para cercamento, proteção e diferentes aplicações em casa, jardim ou área externa.', text: 'A Incona trabalha com opções como tela viveiro, tela de alambrado e tela de proteção.', items: ['Tela viveiro', 'Tela de alambrado', 'Tela de proteção'] },
     ],
     closing: { title: 'Não encontrou o item que procura?', text: 'Envie uma mensagem para nossa equipe. Nem todos os produtos disponíveis na loja aparecem no site.', cta: 'Consultar pelo WhatsApp' },
@@ -296,4 +295,28 @@ const redirects = {
   tintas: 'pintura',
 };
 
-module.exports = { site, photos, categories, brands, home, about, contact, redirects };
+// Logos das demais marcas citadas nas categorias (sites oficiais dos fabricantes); só aparecem nas páginas de categoria
+const catBrandLogos = [
+  { name: 'Astra', logo: 'astra.svg', w: 110, h: 48, color: '#b00000' },
+  { name: 'Concretblocos', logo: 'concretblocos.webp', w: 286, h: 143, color: '#005080' },
+  { name: 'Coral', logo: 'coral.webp', w: 214, h: 105, color: '#102060' },
+  { name: 'Cozimax', logo: 'cozimax.svg', w: 164, h: 31, color: '#d01020' },
+  { name: 'Crismetal', logo: 'crismetal.webp', w: 300, h: 60, color: '#1d1d1b', bg: '#1d1d1b' },
+  { name: 'Epex', logo: 'epex.webp', w: 108, h: 42, color: '#f07030' },
+  { name: 'Estrela', logo: 'estrela.webp', w: 400, h: 133, color: '#009040' },
+  { name: 'Eucatex', logo: 'eucatex.svg', w: 134, h: 30, color: '#0090b0' },
+  { name: 'Infibra', logo: 'infibra.svg', w: 377, h: 122, color: '#e03030' },
+  { name: 'Jap', logo: 'jap.webp', w: 116, h: 68, color: '#0080d0' },
+  { name: 'Lorenzetti', logo: 'lorenzetti.webp', w: 400, h: 56, color: '#d00030' },
+  { name: 'Meu Rodapé', logo: 'meurodape.webp', w: 400, h: 139, color: '#40b030' },
+  { name: 'MGM', logo: 'mgm.webp', w: 266, h: 110, color: '#b09070' },
+  { name: 'Pacetta', logo: 'pacetta.webp', w: 400, h: 123, color: '#002070' },
+  { name: 'Proex', logo: 'proex.webp', w: 400, h: 134, color: '#e05010' },
+  { name: 'Rorato', logo: 'rorato.webp', w: 194, h: 125, color: '#e0b000' },
+  { name: 'Sil', logo: 'sil.webp', w: 214, h: 74, color: '#005090' },
+  { name: 'Viapol', logo: 'viapol.webp', w: 400, h: 199, color: '#103080' },
+  { name: 'Vulcan', logo: 'vulcan.webp', w: 190, h: 64, color: '#c03030' },
+  { name: 'Zagonel', logo: 'zagonel.svg', w: 149, h: 44, color: '#1f1f1f', bg: '#1f1f1f' },
+];
+
+module.exports = { site, photos, categories, brands, home, about, contact, redirects, catBrandLogos };
