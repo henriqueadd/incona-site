@@ -38,10 +38,10 @@
  "jardinagem|Piscina": {
   "src": "assets/cat/jard-piscina.webp",
   "title": "",
-  "author": "cottonbro studio",
+  "author": "Matheus Bertelli",
   "license": "Pexels",
   "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/woman-swimming-in-the-pool-7222171/",
+  "sourceUrl": "https://www.pexels.com/pt-br/foto/a-swimming-pool-beside-a-wooden-plank-9056671/",
   "source": "Pexels"
  },
  "jardinagem|Acessórios": {
@@ -56,10 +56,10 @@
  "utilidades-domesticas|Churrasco": {
   "src": "assets/cat/util-churrasco.webp",
   "title": "",
-  "author": "Lebetki Fotografia | Białystok",
+  "author": "Stefan Maritz",
   "license": "Pexels",
   "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/grilled-meat-and-vegetables-on-barbecue-37030067/",
+  "sourceUrl": "https://www.pexels.com/pt-br/foto/glowing-charcoal-in-outdoor-grill-for-bbq-35963583/",
   "source": "Pexels"
  },
  "utilidades-domesticas|Lar": {
@@ -83,19 +83,19 @@
  "utilidades-domesticas|Pet": {
   "src": "assets/cat/util-pet.webp",
   "title": "",
-  "author": "Călin Răzvan",
+  "author": "MART PRODUCTION",
   "license": "Pexels",
   "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/dog-sitting-on-lawn-with-a-house-behind-him-12658225/",
+  "sourceUrl": "https://www.pexels.com/pt-br/foto/bowl-of-dog-food-8434633/",
   "source": "Pexels"
  },
  "utilidades-domesticas|Telas": {
   "src": "assets/cat/util-telas.webp",
   "title": "",
-  "author": "Willians Huerta",
+  "author": "Nishino Minase",
   "license": "Pexels",
   "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/intricate-steel-wire-mesh-for-industrial-use-36398160/",
+  "sourceUrl": "https://www.pexels.com/pt-br/foto/close-up-of-chain-link-fence-with-bokeh-effect-29789094/",
   "source": "Pexels"
  },
  "pintura|Complementos": {
@@ -137,19 +137,19 @@
  "acabamento|Tanques": {
   "src": "assets/cat/acab-tanques.webp",
   "title": "",
-  "author": "hi room",
+  "author": "Curtis Adams",
   "license": "Pexels",
   "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/washing-machines-in-house-17158638/",
+  "sourceUrl": "https://www.pexels.com/pt-br/foto/close-up-photo-of-kitchen-sink-10099334/",
   "source": "Pexels"
  },
  "acabamento|Decorativos": {
   "src": "assets/cat/acab-decorativos.webp",
   "title": "",
-  "author": "Sphinxx69",
+  "author": "Simeon Galabov",
   "license": "Pexels",
   "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/geometric-star-pattern-on-building-wall-38838381/",
+  "sourceUrl": "https://www.pexels.com/pt-br/foto/abstract-geometric-white-wall-pattern-outdoors-34868968/",
   "source": "Pexels"
  }
 }
