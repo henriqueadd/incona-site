@@ -81,9 +81,8 @@ function layout({ depth, slug, title, description, body, active, bodyAttrs = '',
     { slug: about.slug, label: 'Sobre Nós' },
     { slug: contact.slug, label: 'Fale Conosco' },
   ];
-  const gtmHead = site.gtmId
-    ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${site.gtmId}');</script>`
-    : '<!-- Google Tag Manager: preencher site.gtmId em src/content.js -->';
+  // Tag Manager (GA4/Pixel) só carrega depois do aceite no aviso de cookies (LGPD)
+  const gtmHead = `<script>window.__inconaGTM='${site.gtmId}';window.__loadAnalytics=function(){var i=window.__inconaGTM;if(!i||window.__gtmLoaded)return;window.__gtmLoaded=1;var w=window,d=document;w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j)};try{if(localStorage.getItem('incona-consent')==='aceito')window.__loadAnalytics()}catch(e){}</script>`;
   const ld = [localBusiness, ...extraLd].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -137,7 +136,7 @@ ${body}
 <footer class="footer">
   <div class="wrap footer__grid">
     <div>
-      <img class="footer__logo" src="${site.logo}" alt="Incona" width="130" height="50" loading="lazy">
+      <img class="footer__logo" src="${site.logo}" alt="Incona Materiais para Construção" width="207" height="170" loading="lazy">
       <p>${esc(site.tagline)}</p>
       <p class="footer__social">
         <a href="${site.instagram}" target="_blank" rel="noopener" aria-label="Instagram da Incona">${icon('instagram')}</a>
@@ -160,10 +159,15 @@ ${body}
       <p>${icon('pin')} ${esc(site.address.full)}</p>
       <p><a class="link-arrow" href="${site.mapsUrl}" target="_blank" rel="noopener" data-track="map">Como chegar</a></p>
       <p><a href="${href(depth, about.slug)}">Sobre Nós</a> · <a href="${href(depth, contact.slug)}">Fale Conosco</a> · <a href="${href(depth, 'creditos')}">Créditos das imagens</a></p>
+      <p><a href="${href(depth, 'politica-de-privacidade')}">Política de Privacidade</a> · <button type="button" class="link-btn" data-cookie-prefs>Preferências de cookies</button></p>
     </div>
   </div>
   <div class="footer__copy wrap">© ${new Date().getFullYear()} ${site.name}. Todos os direitos reservados.</div>
 </footer>
+<div class="cookie" role="region" aria-label="Aviso de cookies" data-cookie hidden>
+  <p>Usamos cookies para medir as visitas e melhorar o site, e o Google Maps para mostrar como chegar. Você escolhe se aceita. Saiba mais na <a href="${href(depth, 'politica-de-privacidade')}">Política de Privacidade</a>.</p>
+  <div class="cookie__actions"><button type="button" class="btn btn--ghost" data-cookie-choice="recusado">Recusar</button><button type="button" class="btn btn--primary" data-cookie-choice="aceito">Aceitar</button></div>
+</div>
 <a class="wa-float" href="${wa(DEFAULT_MSG)}" target="_blank" rel="noopener" data-track="whatsapp" data-wa-context="flutuante" aria-label="Falar com a Incona pelo WhatsApp">${icon('whatsapp')}</a>
 <script src="${r}assets/main.js?v=${JS_VER}" defer></script>
 </body>
@@ -262,8 +266,8 @@ function buildHome() {
   <div class="wrap">
     <h2 class="section__title">Marcas que fazem parte da sua obra</h2>
     <p class="section__sub">A Incona trabalha com marcas e linhas para diferentes etapas da construção, reforma e manutenção.</p>
-    <ul class="brands">${brands.map((b) => `
-      <li class="brand${b.bg ? ' brand--filled' : ''}" style="--brand:${b.color}${b.bg ? `;--brand-bg:${b.bg}` : ''}">
+    <ul class="brands brands--incona">${brands.map((b) => `
+      <li class="brand${b.white ? ' brand--filled' : ''}"${b.white ? ' style="--brand-bg:var(--marinho)"' : ''}>
         <span class="brand__logo"><img src="assets/marcas/${b.logo}" alt="Logo ${esc(b.name)}" width="${b.w}" height="${b.h}" loading="lazy"></span>
         <span class="brand__name">${esc(b.name)}</span>
         <span class="brand__line">${esc(b.line)}</span>
@@ -333,8 +337,6 @@ function buildCategory(c) {
   </div>
 </section>
 
-<div class="wrap">${gallery}</div>
-
 <section class="section">
   <div class="wrap subs">
     ${anchors.map((s) => `
@@ -344,10 +346,17 @@ function buildCategory(c) {
         <p class="sub__lead">${esc(s.lead)}</p>
         <a class="link-arrow" href="${wa(`${c.whatsMsg} Tenho interesse em: ${s.h2}.`)}" target="_blank" rel="noopener" data-track="whatsapp" data-wa-context="${c.slug}-${s.id}">Consultar ${esc(s.h2.toLowerCase())} pelo WhatsApp</a>
       </div>
-      ${s.media ? midias(s.media) : c.gallery ? '' : subPhoto(s)}
+      ${s.media ? midias(s.media) : subPhoto(s)}
     </article>`).join('')}
   </div>
 </section>
+
+${gallery ? `<section class="section section--tight">
+  <div class="wrap">
+    <h2 class="section__title">Mais fotos da Incona</h2>
+    ${gallery}
+  </div>
+</section>` : ''}
 
 ${catBrands(c, d)}
 
@@ -382,6 +391,9 @@ function buildAbout() {
     <h1>Aqui, cliente tem nome.</h1>
     <p class="page-hero__lead">Há quase 20 anos, a Incona faz parte de obras e reformas de Cotia e região.</p>
   </div>
+  <figure class="about-hero">
+    <img src="${rel(d)}assets/sobre/fachada-hq.webp" alt="Fachada atual da loja Incona na Rodovia Bunjiro Nakao, em Cotia" width="1600" height="640" fetchpriority="high">
+  </figure>
 </section>
 <section class="section">
   <div class="wrap">
@@ -460,10 +472,62 @@ function buildContact() {
     </form>
   </div>
   <div class="wrap map">
-    <iframe title="Mapa da loja Incona em Cotia" src="${site.mapsEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map__gate" data-map-gate><p>O mapa é carregado do Google Maps, que pode usar cookies.</p><button type="button" class="btn btn--primary" data-map-load>${icon('pin')} Mostrar mapa</button></div>
+    <iframe title="Mapa da loja Incona em Cotia" data-src="${site.mapsEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
   </div>
 </section>`;
   return layout({ depth: d, slug: contact.slug, title: contact.title, description: contact.description, body, active: contact.slug });
+}
+
+// ---------- POLÍTICA DE PRIVACIDADE (LGPD) ----------
+function buildPrivacy() {
+  const d = 1;
+  const body = `
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Você está em"><a href="${href(d, '')}">Home</a> <span>/</span> <span aria-current="page">Política de Privacidade</span></nav>
+    <h1>Política de Privacidade</h1>
+    <p class="page-hero__lead">Como a Incona trata os seus dados neste site, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose legal">
+    <h2>Quem somos</h2>
+    <p>${esc(site.name)}, loja localizada na ${esc(site.address.full)}. Para qualquer assunto sobre seus dados, fale com a gente pelo WhatsApp <a href="${wa('Olá! Tenho uma dúvida sobre meus dados pessoais.')}" target="_blank" rel="noopener">${site.whatsapp.label}</a>.</p>
+
+    <h2>Quais dados coletamos</h2>
+    <p>O site não tem cadastro, login nem compra online. Coletamos dados apenas nestas situações:</p>
+    <ul>
+      <li><strong>Quando você fala com a gente pelo WhatsApp ou pelo formulário de contato:</strong> o site abre o WhatsApp com a mensagem pronta. Seu nome, telefone e o que você escrever só chegam à Incona se você enviar a mensagem.</li>
+      <li><strong>Medição de visitas (Google Analytics e Google Tag Manager):</strong> só é carregada se você clicar em <em>Aceitar</em> no aviso de cookies. Registra páginas visitadas e cliques em botões como WhatsApp, telefone e mapa, sem identificar você pelo nome.</li>
+      <li><strong>Mapa (Google Maps):</strong> na página Fale Conosco, o mapa só é carregado se você aceitar os cookies ou clicar em <em>Mostrar mapa</em>. O Google pode usar cookies próprios.</li>
+      <li><strong>Dados técnicos de acesso:</strong> como em qualquer site, o servidor de hospedagem e o serviço de fontes do Google recebem o endereço IP e o tipo de navegador para entregar as páginas.</li>
+    </ul>
+
+    <h2>Para que usamos</h2>
+    <ul>
+      <li>Responder orçamentos, dúvidas e pedidos de atendimento.</li>
+      <li>Entender quais páginas e produtos interessam mais, para melhorar o site e a comunicação da loja.</li>
+    </ul>
+    <p>Não vendemos nem alugamos seus dados.</p>
+
+    <h2>Com quem compartilhamos</h2>
+    <p>Apenas com os serviços necessários para o site funcionar: WhatsApp (Meta) para as conversas, Google (Analytics, Tag Manager, Maps e Fonts) e a empresa de hospedagem do site. Cada um segue a sua própria política de privacidade.</p>
+
+    <h2>Cookies</h2>
+    <p>Cookies são pequenos arquivos guardados no seu navegador. Os de medição e o mapa só funcionam com a sua autorização. Você pode mudar sua escolha a qualquer momento pelo botão <em>Preferências de cookies</em>, no rodapé de todas as páginas, ou apagando os cookies no seu navegador.</p>
+
+    <h2>Seus direitos</h2>
+    <p>Pela LGPD, você pode pedir a confirmação de que tratamos seus dados, acesso, correção, eliminação, informação sobre com quem compartilhamos e revogar o consentimento. Basta pedir pelo WhatsApp ${site.whatsapp.label}.</p>
+
+    <h2>Por quanto tempo guardamos</h2>
+    <p>As conversas ficam no WhatsApp da loja pelo tempo necessário para o atendimento. Os dados de medição ficam no Google Analytics pelo prazo configurado na ferramenta.</p>
+
+    <h2>Atualizações</h2>
+    <p>Esta política pode ser atualizada. Última atualização: 16 de dezembro de 2026.</p>
+  </div>
+</section>`;
+  return layout({ depth: d, slug: 'politica-de-privacidade', title: 'Política de Privacidade | Incona', description: 'Como a Incona Materiais para Construção trata os dados dos visitantes do site, conforme a LGPD.', body, active: null });
 }
 
 // ---------- CRÉDITOS DAS IMAGENS ----------
@@ -527,10 +591,11 @@ categories.forEach((c) => write(`${c.slug}/index.html`, buildCategory(c)));
 write(`${about.slug}/index.html`, buildAbout());
 write(`${contact.slug}/index.html`, buildContact());
 write('creditos/index.html', buildCredits());
+write('politica-de-privacidade/index.html', buildPrivacy());
 Object.entries(redirects).forEach(([from, to]) => write(`${from}/index.html`, redirectPage(to)));
 fs.cpSync(path.join(__dirname, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 
-const pages = ['', ...categories.map((c) => c.slug), about.slug, contact.slug];
+const pages = ['', ...categories.map((c) => c.slug), about.slug, contact.slug, 'politica-de-privacidade'];
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${site.baseUrl}/${p ? p + '/' : ''}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.baseUrl}/sitemap.xml\n`);

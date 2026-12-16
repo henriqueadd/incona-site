@@ -1,130 +1,4 @@
 {
- "ferramentas|Ferramentas Elétricas": {
-  "src": "assets/cat/ferr-ferramentas-el.webp",
-  "title": "",
-  "author": "Christina & Peter",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/close-up-of-power-drills-on-a-workbench-30413428/",
-  "source": "Pexels"
- },
- "ferramentas|EPIs": {
-  "src": "assets/cat/ferr-epis.webp",
-  "title": "",
-  "author": "Kindel Media",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/close-up-photo-of-yellow-hardhat-and-red-protective-gloves-8488037/",
-  "source": "Pexels"
- },
- "ferramentas|Acessórios": {
-  "src": "assets/cat/ferr-acessorios.webp",
-  "title": "",
-  "author": "Pixabay",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/black-gray-drill-bit-set-46793/",
-  "source": "Pexels"
- },
- "jardinagem|Ferramentas para Jardinagem": {
-  "src": "assets/cat/jard-ferramentas-pa.webp",
-  "title": "",
-  "author": "ROCKETMANN TEAM",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/black-and-silver-hand-tool-9507250/",
-  "source": "Pexels"
- },
- "jardinagem|Piscina": {
-  "src": "assets/cat/jard-piscina.webp",
-  "title": "",
-  "author": "Matheus Bertelli",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/a-swimming-pool-beside-a-wooden-plank-9056671/",
-  "source": "Pexels"
- },
- "jardinagem|Acessórios": {
-  "src": "assets/cat/jard-acessorios.webp",
-  "title": "",
-  "author": "David Brown",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/garden-hose-lying-down-on-ground-17335758/",
-  "source": "Pexels"
- },
- "utilidades-domesticas|Churrasco": {
-  "src": "assets/cat/util-churrasco.webp",
-  "title": "",
-  "author": "Stefan Maritz",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/glowing-charcoal-in-outdoor-grill-for-bbq-35963583/",
-  "source": "Pexels"
- },
- "utilidades-domesticas|Lar": {
-  "src": "assets/cat/util-lar.webp",
-  "title": "",
-  "author": "Đậu Photograph",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/stainless-steel-cookware-set-with-cutting-board-31110049/",
-  "source": "Pexels"
- },
- "utilidades-domesticas|Produtos de Limpeza": {
-  "src": "assets/cat/util-produtos-de-li.webp",
-  "title": "",
-  "author": "Anna Shvets",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/composition-of-detergents-on-table-5217889/",
-  "source": "Pexels"
- },
- "utilidades-domesticas|Telas": {
-  "src": "assets/cat/util-telas.webp",
-  "title": "",
-  "author": "Nishino Minase",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/close-up-of-chain-link-fence-with-bokeh-effect-29789094/",
-  "source": "Pexels"
- },
- "pintura|Complementos": {
-  "src": "assets/cat/pint-complementos.webp",
-  "title": "",
-  "author": "David Antonio Cruz Naira",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/plastering-work-with-trowel-and-cement-38561968/",
-  "source": "Pexels"
- },
- "pintura|Colas e Diversos": {
-  "src": "assets/cat/pint-colas-e-divers.webp",
-  "title": "",
-  "author": "Erik Mclean",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/crop-worker-applying-sealant-on-seam-of-window-in-house-6124242/",
-  "source": "Pexels"
- },
- "pintura|Impermeabilizantes": {
-  "src": "assets/cat/pint-impermeabiliza.webp",
-  "title": "",
-  "author": "Bulat843",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/roofer-applying-waterproof-membrane-to-flat-roof-39238328/",
-  "source": "Pexels"
- },
- "eletrica|Luminárias": {
-  "src": "assets/cat/elet-luminarias.webp",
-  "title": "",
-  "author": "Dainé Zeferino",
-  "license": "Pexels",
-  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
-  "sourceUrl": "https://www.pexels.com/pt-br/foto/contemporary-pendant-lights-in-modern-interior-37184393/",
-  "source": "Pexels"
- },
  "acabamento|Tanques": {
   "src": "assets/cat/acab-tanques.webp",
   "title": "",
@@ -141,6 +15,33 @@
   "license": "Pexels",
   "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
   "sourceUrl": "https://www.pexels.com/pt-br/foto/abstract-geometric-white-wall-pattern-outdoors-34868968/",
+  "source": "Pexels"
+ },
+ "basico|Artefatos de Cimento": {
+  "src": "assets/cat/bas-artefatos.webp",
+  "title": "",
+  "author": "Kun Fayakun",
+  "license": "Pexels",
+  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
+  "sourceUrl": "https://www.pexels.com/pt-br/foto/large-industrial-concrete-pipes-stored-outdoors-29417483/",
+  "source": "Pexels"
+ },
+ "basico|Madeira Pinus": {
+  "src": "assets/cat/bas-pinus.webp",
+  "title": "",
+  "author": "Mark Stebnicki",
+  "license": "Pexels",
+  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
+  "sourceUrl": "https://www.pexels.com/pt-br/foto/stack-of-woods-12278569/",
+  "source": "Pexels"
+ },
+ "basico|Madeira para Telhado": {
+  "src": "assets/cat/bas-telhado.webp",
+  "title": "",
+  "author": "Saeed Khokhar",
+  "license": "Pexels",
+  "licenseUrl": "https://www.pexels.com/pt-br/licenca/",
+  "sourceUrl": "https://www.pexels.com/pt-br/foto/wooden-frame-of-a-house-ceiling-under-construction-8491084/",
   "source": "Pexels"
  }
 }

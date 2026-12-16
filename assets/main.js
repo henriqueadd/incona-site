@@ -126,4 +126,32 @@
       form.reset();
     });
   }
+
+  // ---------- LGPD: aviso de cookies e mapa sob consentimento ----------
+  var CKEY = 'incona-consent';
+  var getConsent = function () { try { return localStorage.getItem(CKEY); } catch (e) { return null; } };
+  var banner = document.querySelector('[data-cookie]');
+  function loadMap() {
+    var f = document.querySelector('iframe[data-src]'), g = document.querySelector('[data-map-gate]');
+    if (!f || f.src) return;
+    f.src = f.getAttribute('data-src'); f.hidden = false; if (g) g.hidden = true;
+  }
+  function applyConsent(v) {
+    if (v === 'aceito') { if (window.__loadAnalytics) window.__loadAnalytics(); loadMap(); }
+  }
+  if (banner && !getConsent()) banner.hidden = false;
+  applyConsent(getConsent());
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-cookie-choice]');
+    if (c) {
+      var v = c.getAttribute('data-cookie-choice');
+      try { localStorage.setItem(CKEY, v); } catch (err) {}
+      if (banner) banner.hidden = true;
+      track('cookie_consent', { choice: v });
+      applyConsent(v);
+      return;
+    }
+    if (e.target.closest('[data-cookie-prefs]') && banner) { banner.hidden = false; banner.querySelector('button').focus(); return; }
+    if (e.target.closest('[data-map-load]')) { loadMap(); track('map_click', { link_url: 'embed' }); }
+  });
 })();

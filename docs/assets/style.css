@@ -346,3 +346,32 @@ html.fade-js body.saindo { opacity: 0; }
 .brand--text .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .cat-brands .brand { position: relative; }
 .cat-brands .brand__name { padding-bottom: 12px; }
+
+.section--tight { padding-top: 24px; }
+.section--tight .gallery { margin-top: 20px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .section--tight .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+/* Home: marcas parceiras na paleta da Incona (o logo mantém as cores da marca) */
+.brands--incona .brand { --brand: var(--azul); }
+/* Rodapé: logo na proporção original, sobre um fundo branco */
+.footer__logo { width: auto; height: 76px; background: #fff; padding: 6px 10px; border-radius: 4px; }
+
+/* Sobre Nós: fachada em alta qualidade no topo da página */
+.about-hero { margin: 32px 0 0; }
+.about-hero img { width: 100%; height: auto; aspect-ratio: 5/2; object-fit: cover; display: block; }
+@media (max-width: 760px) { .about-hero img { aspect-ratio: 16/9; object-position: 62% center; } }
+
+/* LGPD: aviso de cookies, mapa sob consentimento e página da política */
+.cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 70; max-width: 720px; margin: 0 auto; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 16px 20px; background: #fff; color: var(--texto); border-top: 6px solid var(--azul); box-shadow: 0 10px 30px rgba(0, 25, 42, .25); }
+.cookie[hidden] { display: none; }
+.cookie p { margin: 0; flex: 1 1 320px; font-size: .95rem; }
+.cookie__actions { display: flex; gap: 8px; }
+.cookie .btn { padding: 9px 18px; }
+.link-btn { background: none; border: 0; padding: 4px 0; font: inherit; color: #e3eef5; cursor: pointer; }
+.link-btn:hover { color: #fff; text-decoration: underline; }
+.map__gate { display: grid; place-items: center; align-content: center; gap: 12px; min-height: 260px; padding: 24px; text-align: center; background: var(--concreto-claro); color: var(--texto-suave); }
+.map__gate[hidden], .map iframe[hidden] { display: none; }
+.legal h2 { font-size: var(--step-2); margin-top: 1.4em; }
+.legal ul { padding-left: 1.2em; max-width: 68ch; }
+.legal li { margin-bottom: .5em; }
+@media (max-width: 760px) { .cookie { bottom: 88px; } .cookie__actions { width: 100%; } .cookie__actions .btn { flex: 1; justify-content: center; } }

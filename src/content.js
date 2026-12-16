@@ -44,12 +44,15 @@ const photos = {
 // Fotos e vídeos da loja (enviados pela Incona em 19/11), por subdivisão de categoria
 const P = 'assets/fotos/produtos/';
 const foto = (nome, alt) => ({ src: `${P}${nome}.jpg`, alt, w: 900, h: 1200 });
+// Imagens dos itens enviadas pela agência (Drive, 01/12) e fotos reais da loja
+const item = (nome, alt) => ({ src: `assets/fotos/itens/${nome}.webp`, alt, w: 1200, h: 675 });
+const loja = (nome, alt, w = 600, h = 450) => ({ src: `assets/loja/${nome}.webp`, alt, w, h });
 const video = (nome, alt, w, h) => ({ video: `${P}${nome}.mp4`, poster: `${P}${nome}.jpg`, alt, w, h });
 
 // Ordem do menu definida no planejamento.
 const categories = [
   {
-    slug: 'ferramentas', color: '#e8711c', ink: '#1c1208', object: 'obj-ferramentas',
+    slug: 'ferramentas', color: '#e6f1f7', ink: '#00416b', object: 'obj-ferramentas',
     // Marcas confirmadas pelo planejamento e pelas fotos da loja
     brands: ['Tramontina', 'Vonder', 'Makita', 'Famastil', 'Cortag', 'Pacetta'],
     menu: 'Ferramentas',
@@ -57,7 +60,7 @@ const categories = [
     title: 'Ferramentas e EPIs em Cotia | Incona',
     description: 'Ferramentas manuais e elétricas, EPIs e acessórios para obra em Cotia. Tramontina, Vonder, Makita, Cortag e mais. Consulte a Incona pelo WhatsApp.',
     summary: 'Ferramentas manuais e elétricas, EPIs e acessórios para construção, instalação e manutenção.',
-    h1: 'Ferramentas e EPIs em Cotia',
+    h1: 'Ferramentas e EPIs',
     intro: [
       'Da manutenção do dia a dia às etapas mais pesadas da obra, a ferramenta certa faz diferença no trabalho.',
       'Na Incona você encontra ferramentas manuais e elétricas, equipamentos de proteção e acessórios para diferentes serviços de construção, instalação e reforma.',
@@ -65,15 +68,15 @@ const categories = [
     ],
     sections: [
       { h2: 'Ferramentas Manuais', media: [foto('pas-tramontina', 'Pás Tramontina com cabo de madeira expostas na Incona'), foto('chaves-combinadas-tramontina', 'Chaves combinadas Tramontina Master na Incona'), foto('chaves-de-fenda', 'Chaves de fenda e Phillips na Incona'), foto('chaves-de-fenda-tramontina', 'Chaves de fenda Tramontina com cabo amarelo na Incona')], lead: 'Para preparar, cortar, quebrar, assentar ou fazer ajustes na obra, encontre ferramentas manuais para diferentes tipos de serviço.', text: 'Entre os itens da linha estão Pá Tramontina, enxada Famastil, machado Tramontina, martelo e colher Paceta.', items: ['Pá Tramontina', 'Enxada Famastil', 'Machado Tramontina', 'Martelo', 'Colher Paceta'] },
-      { h2: 'Ferramentas Elétricas', lead: 'Mais agilidade para trabalhos que exigem força, precisão ou produtividade.', text: 'Na linha de ferramentas elétricas, a Incona trabalha com opções como Compressor Vonder, lixadeira girafa, martelete Makita e parafusadeira Vonder.', items: ['Compressor Vonder', 'Lixadeira girafa', 'Martelete Makita', 'Parafusadeira Vonder'] },
-      { h2: 'EPIs', lead: 'Proteção também faz parte de um trabalho bem-feito.', text: 'Encontre itens para auxiliar na segurança durante a obra e diferentes atividades, como óculos de proteção, luva multitato, cinta lombar, capa de chuva e botinas.', items: ['Óculos de proteção', 'Luva multitato', 'Cinta lombar', 'Capa de chuva', 'Botinas'] },
-      { h2: 'Acessórios', lead: 'A ferramenta precisa do acessório certo para entregar o resultado esperado.', text: 'Consulte opções como disco para porcelanato Cortag, broca SDS Makita, serra copo, disco para ferro e disco de serra.', items: ['Disco para porcelanato Cortag', 'Broca SDS Makita', 'Serra copo', 'Disco para ferro', 'Disco de serra'] },
+      { h2: 'Ferramentas Elétricas', media: [item('ferr-eletricas', 'Parafusadeira a bateria em uso')], lead: 'Mais agilidade para trabalhos que exigem força, precisão ou produtividade.', text: 'Na linha de ferramentas elétricas, a Incona trabalha com opções como Compressor Vonder, lixadeira girafa, martelete Makita e parafusadeira Vonder.', items: ['Compressor Vonder', 'Lixadeira girafa', 'Martelete Makita', 'Parafusadeira Vonder'] },
+      { h2: 'EPIs', media: [item('ferr-epis', 'Capacete, colete, protetor auricular, óculos, luvas, máscara e botinas')], lead: 'Proteção também faz parte de um trabalho bem-feito.', text: 'Encontre itens para auxiliar na segurança durante a obra e diferentes atividades, como óculos de proteção, luva multitato, cinta lombar, capa de chuva e botinas.', items: ['Óculos de proteção', 'Luva multitato', 'Cinta lombar', 'Capa de chuva', 'Botinas'] },
+      { h2: 'Acessórios', media: [item('ferr-itens', 'Discos de corte, lixas, brocas, serra copo e jogo de bits')], lead: 'A ferramenta precisa do acessório certo para entregar o resultado esperado.', text: 'Consulte opções como disco para porcelanato Cortag, broca SDS Makita, serra copo, disco para ferro e disco de serra.', items: ['Disco para porcelanato Cortag', 'Broca SDS Makita', 'Serra copo', 'Disco para ferro', 'Disco de serra'] },
     ],
     closing: { title: 'Procurando uma ferramenta ou acessório específico?', text: 'Envie o nome, sua lista ou uma foto pelo WhatsApp. Nossa equipe verifica as opções disponíveis para você.', cta: 'Consultar pelo WhatsApp' },
     whatsMsg: 'Olá! Vim pelo site e gostaria de consultar ferramentas/EPIs.',
   },
   {
-    slug: 'jardinagem', color: '#2e7d32', ink: '#ffffff', object: 'obj-jardinagem',
+    slug: 'jardinagem', color: '#0e6f95', ink: '#ffffff', object: 'obj-jardinagem',
     // Marcas confirmadas pelo planejamento e pelas fotos da loja
     brands: ['Tramontina', 'Vulcan'],
     menu: 'Jardinagem',
@@ -81,43 +84,43 @@ const categories = [
     title: 'Jardinagem e Piscina em Cotia | Incona',
     description: 'Ferramentas para jardinagem, produtos para piscina e acessórios para áreas externas em Cotia. Consulte as opções com a equipe da Incona.',
     summary: 'Ferramentas, produtos para piscina e acessórios para cuidar das áreas externas.',
-    h1: 'Produtos para jardinagem e piscina em Cotia',
+    h1: 'Produtos para jardinagem e piscina',
     intro: [
       'Cuidar das áreas externas fica mais fácil com os produtos certos.',
       'Na Incona você encontra ferramentas para jardinagem, produtos para manutenção da piscina e acessórios para diferentes cuidados com quintais, jardins e áreas externas.',
     ],
     sections: [
-      { h2: 'Ferramentas para Jardinagem', lead: 'Da manutenção do gramado à poda das plantas, encontre ferramentas para os cuidados do dia a dia com o jardim.', text: 'A linha inclui vassoura para grama Tramontina, aparador Vulcan e tesoura de poda.', items: ['Vassoura para grama Tramontina', 'Aparador Vulcan', 'Tesoura de poda'] },
-      { h2: 'Piscina', lead: 'Água limpa e piscina bem cuidada exigem manutenção frequente.', text: 'Consulte produtos e acessórios como cloro, clarificante, algicida, aspirador e escova para ajudar nos diferentes cuidados com a piscina.', items: ['Cloro', 'Clarificante', 'Algicida', 'Aspirador', 'Escova'] },
-      { h2: 'Acessórios', lead: 'Complete os cuidados com jardim e áreas externas com acessórios que ajudam na limpeza, irrigação e manutenção.', text: 'Entre os itens estão mangueira, esguicho jet, lâmina para roçadeira, pulverizador e vasos.', items: ['Mangueira', 'Esguicho jet', 'Lâmina para roçadeira', 'Pulverizador', 'Vasos'] },
+      { h2: 'Ferramentas para Jardinagem', media: [item('jard-ferramentas', 'Regador, enxada, ancinho, tesoura de poda, pá e luvas de jardinagem')], lead: 'Da manutenção do gramado à poda das plantas, encontre ferramentas para os cuidados do dia a dia com o jardim.', text: 'A linha inclui vassoura para grama Tramontina, aparador Vulcan e tesoura de poda.', items: ['Vassoura para grama Tramontina', 'Aparador Vulcan', 'Tesoura de poda'] },
+      { h2: 'Piscina', media: [item('jard-piscina', 'Aspirador, escova, peneira, clorador flutuante e produtos para piscina')], lead: 'Água limpa e piscina bem cuidada exigem manutenção frequente.', text: 'Consulte produtos e acessórios como cloro, clarificante, algicida, aspirador e escova para ajudar nos diferentes cuidados com a piscina.', items: ['Cloro', 'Clarificante', 'Algicida', 'Aspirador', 'Escova'] },
+      { h2: 'Acessórios', media: [item('jard-acessorios', 'Mangueira com enrolador, esguicho, aspersor, vassoura de grama e conectores')], lead: 'Complete os cuidados com jardim e áreas externas com acessórios que ajudam na limpeza, irrigação e manutenção.', text: 'Entre os itens estão mangueira, esguicho jet, lâmina para roçadeira, pulverizador e vasos.', items: ['Mangueira', 'Esguicho jet', 'Lâmina para roçadeira', 'Pulverizador', 'Vasos'] },
     ],
     closing: { title: 'Está procurando um produto para o jardim ou para a piscina?', text: 'Fale com a equipe da Incona pelo WhatsApp e consulte as opções disponíveis.', cta: 'Falar com a Incona' },
     whatsMsg: 'Olá! Vim pelo site e gostaria de consultar produtos de jardinagem/piscina.',
   },
   {
-    slug: 'utilidades-domesticas', color: '#c62839', ink: '#ffffff', object: 'obj-utilidades-domesticas',
+    slug: 'utilidades-domesticas', color: '#00416b', ink: '#ffffff', object: 'obj-utilidades-domesticas',
     menu: 'Utilidades Domésticas',
     icon: 'home',
     title: 'Utilidades Domésticas em Cotia | Incona',
     description: 'Churrasco, cozinha, limpeza e telas em Cotia. Utilidades domésticas para o dia a dia na Incona. Consulte nossa equipe pelo WhatsApp.',
     summary: 'Produtos para churrasco, cozinha, limpeza e diferentes necessidades da casa.',
-    h1: 'Utilidades domésticas em Cotia',
+    h1: 'Utilidades domésticas',
     intro: [
       'A Incona não está presente só durante a obra.',
       'Aqui você também encontra produtos para a casa, churrasco, limpeza e outras necessidades do dia a dia.',
       'Conheça algumas das linhas disponíveis e consulte nossa equipe para encontrar o que precisa.',
     ],
     sections: [
-      { h2: 'Churrasco', lead: 'Para preparar o espaço e aproveitar os momentos ao redor da churrasqueira.', text: 'Encontre churrasqueiras externas e portáteis, jogos de facas e grelhas para diferentes necessidades.', items: ['Churrasqueiras externas', 'Churrasqueiras portáteis', 'Jogos de facas', 'Grelhas'] },
-      { h2: 'Lar', lead: 'Produtos úteis para completar a cozinha e facilitar a rotina dentro de casa.', text: 'A linha inclui itens como jogo de copos, conjunto de panelas, chaleira elétrica e torradeira.', items: ['Jogo de copos', 'Conjunto de panelas', 'Chaleira elétrica', 'Torradeira'] },
-      { h2: 'Produtos de Limpeza', lead: 'Da limpeza pesada à manutenção da casa, encontre produtos e acessórios para diferentes superfícies e tarefas.', text: 'Entre as opções estão limpa-pedras, alvejantes, água sanitária e mop.', items: ['Limpa-pedras', 'Alvejantes', 'Água sanitária', 'Mop'] },
-      { h2: 'Telas', lead: 'Para cercamento, proteção e diferentes aplicações em casa, jardim ou área externa.', text: 'A Incona trabalha com opções como tela viveiro, tela de alambrado e tela de proteção.', items: ['Tela viveiro', 'Tela de alambrado', 'Tela de proteção'] },
+      { h2: 'Churrasco', media: [item('util-churrasco', 'Churrasqueira de tijolos, grelha, espetos, faca, tábua e carvão')], lead: 'Para preparar o espaço e aproveitar os momentos ao redor da churrasqueira.', text: 'Encontre churrasqueiras externas e portáteis, jogos de facas e grelhas para diferentes necessidades.', items: ['Churrasqueiras externas', 'Churrasqueiras portáteis', 'Jogos de facas', 'Grelhas'] },
+      { h2: 'Lar', media: [item('util-lar', 'Panelas, utensílios de cozinha, potes, garrafa térmica e escorredor')], lead: 'Produtos úteis para completar a cozinha e facilitar a rotina dentro de casa.', text: 'A linha inclui itens como jogo de copos, conjunto de panelas, chaleira elétrica e torradeira.', items: ['Jogo de copos', 'Conjunto de panelas', 'Chaleira elétrica', 'Torradeira'] },
+      { h2: 'Produtos de Limpeza', media: [item('util-limpeza', 'Balde, mop, vassoura, panos, esponjas e produtos de limpeza')], lead: 'Da limpeza pesada à manutenção da casa, encontre produtos e acessórios para diferentes superfícies e tarefas.', text: 'Entre as opções estão limpa-pedras, alvejantes, água sanitária e mop.', items: ['Limpa-pedras', 'Alvejantes', 'Água sanitária', 'Mop'] },
+      { h2: 'Telas', media: [item('util-telas', 'Rolos de tela de arame, tela soldada e alambrado')], lead: 'Para cercamento, proteção e diferentes aplicações em casa, jardim ou área externa.', text: 'A Incona trabalha com opções como tela viveiro, tela de alambrado e tela de proteção.', items: ['Tela viveiro', 'Tela de alambrado', 'Tela de proteção'] },
     ],
     closing: { title: 'Não encontrou o item que procura?', text: 'Envie uma mensagem para nossa equipe. Nem todos os produtos disponíveis na loja aparecem no site.', cta: 'Consultar pelo WhatsApp' },
     whatsMsg: 'Olá! Vim pelo site e gostaria de consultar utilidades domésticas.',
   },
   {
-    slug: 'pintura', color: '#6f3c9a', ink: '#ffffff', object: 'obj-pintura',
+    slug: 'pintura', color: '#e6f1f7', ink: '#00416b', object: 'obj-pintura',
     // Marcas confirmadas pelo planejamento e pelas fotos da loja
     brands: ['Coral', 'Eucatex', 'Vedacit', 'Viapol'],
     menu: 'Pintura',
@@ -125,24 +128,24 @@ const categories = [
     title: 'Tintas e Materiais para Pintura em Cotia | Incona',
     description: 'Tintas, massas, seladores, impermeabilizantes, colas e acessórios para pintura em Cotia. Envie sua lista para a Incona pelo WhatsApp.',
     summary: 'Tintas, complementos, impermeabilizantes, colas e ferramentas para pintura.',
-    h1: 'Tintas e materiais para pintura em Cotia',
+    h1: 'Tintas e materiais para pintura',
     intro: [
       'Uma boa pintura começa antes da primeira demão.',
       'Na Incona você encontra tintas, massas, seladores, impermeabilizantes, colas e acessórios para preparar, proteger, pintar e finalizar diferentes superfícies.',
       'Da preparação ao acabamento, nossa equipe pode ajudar você a encontrar os produtos para cada etapa.',
     ],
     sections: [
-      { h2: 'Tintas', media: [foto('tintas-coral-rende-muito', 'Latas de tinta Coral Rende Muito na Incona'), foto('tintas-coral-prateleira', 'Prateleiras de tintas Coral na Incona'), video('video-tintas-eucatex', 'Vídeo das tintas Eucatex nas prateleiras da Incona', 1024, 576)], lead: 'Para renovar ambientes, proteger superfícies e dar acabamento à obra.', text: 'Entre as linhas informadas pela Incona estão Peg Pinte, RendeMuito, Emborrachada, Tinta Piso e esmalte.', items: ['Peg Pinte', 'RendeMuito', 'Emborrachada', 'Tinta Piso', 'Esmalte'] },
-      { h2: 'Complementos', lead: 'Preparar bem a superfície é parte essencial do resultado da pintura.', text: 'Encontre opções como massa acrílica, massa corrida, resina, selador e massa para madeira para diferentes etapas de preparação e acabamento.', items: ['Massa acrílica', 'Massa corrida', 'Resina', 'Selador', 'Massa para madeira'] },
-      { h2: 'Colas e Diversos', lead: 'Para fixação, vedação e diferentes necessidades da obra ou manutenção.', text: 'A linha reúne itens como PU 40, cola para madeira, fitas de embalagem, silicone e espuma.', items: ['PU 40', 'Cola para madeira', 'Fitas de embalagem', 'Silicone', 'Espuma'] },
-      { h2: 'Impermeabilizantes', lead: 'A proteção contra umidade começa pela escolha do produto adequado para cada aplicação.', text: 'Consulte produtos das linhas Viaplus, Vedalage, Vedacit, Bianco, Neutrol, Viafix e Contra Umidade.', items: ['Viaplus', 'Vedalage', 'Vedacit', 'Bianco', 'Neutrol', 'Viafix', 'Contra Umidade'] },
+      { h2: 'Tintas', media: [video('video-tintas', 'Vídeo das tintas Eucatex e Coral nas prateleiras da Incona', 576, 1024)], lead: 'Para renovar ambientes, proteger superfícies e dar acabamento à obra.', text: 'Entre as linhas informadas pela Incona estão Peg Pinte, RendeMuito, Emborrachada, Tinta Piso e esmalte.', items: ['Peg Pinte', 'RendeMuito', 'Emborrachada', 'Tinta Piso', 'Esmalte'] },
+      { h2: 'Complementos', media: [item('pint-complementos', 'Massa, desempenadeira, espátulas, rolos, lixas, fita crepe e lona')], lead: 'Preparar bem a superfície é parte essencial do resultado da pintura.', text: 'Encontre opções como massa acrílica, massa corrida, resina, selador e massa para madeira para diferentes etapas de preparação e acabamento.', items: ['Massa acrílica', 'Massa corrida', 'Resina', 'Selador', 'Massa para madeira'] },
+      { h2: 'Colas e Diversos', media: [item('pint-colas', 'Colas, selantes, silicone, espuma expansiva, fitas e aplicador')], lead: 'Para fixação, vedação e diferentes necessidades da obra ou manutenção.', text: 'A linha reúne itens como PU 40, cola para madeira, fitas de embalagem, silicone e espuma.', items: ['PU 40', 'Cola para madeira', 'Fitas de embalagem', 'Silicone', 'Espuma'] },
+      { h2: 'Impermeabilizantes', media: [item('pint-impermeabilizantes', 'Manta asfáltica, baldes de impermeabilizante, rolo e trincha')], lead: 'A proteção contra umidade começa pela escolha do produto adequado para cada aplicação.', text: 'Consulte produtos das linhas Viaplus, Vedalage, Vedacit, Bianco, Neutrol, Viafix e Contra Umidade.', items: ['Viaplus', 'Vedalage', 'Vedacit', 'Bianco', 'Neutrol', 'Viafix', 'Contra Umidade'] },
       { h2: 'Acessórios e Ferramentas para Pintura', media: [video('video-pinceis', 'Vídeo dos pincéis expostos na Incona', 1024, 576)], lead: 'Além da tinta, os acessórios ajudam a preparar, misturar, transportar e aplicar o produto.', text: 'Encontre itens como kit de pintura, misturador de tinta, rolo extra e caçamba.', items: ['Kit de pintura', 'Misturador de tinta', 'Rolo extra', 'Caçamba'] },
     ],
     closing: { title: 'Vai pintar, renovar ou impermeabilizar?', text: 'Envie sua lista pelo WhatsApp e consulte nossa equipe sobre os produtos disponíveis.', cta: 'Enviar minha lista' },
     whatsMsg: 'Olá! Vim pelo site e gostaria de enviar minha lista de pintura.',
   },
   {
-    slug: 'eletrica', color: '#f5b700', ink: '#1f1600', object: 'obj-eletrica',
+    slug: 'eletrica', color: '#0e6f95', ink: '#ffffff', object: 'obj-eletrica',
     // Marcas confirmadas pelo planejamento e pelas fotos da loja
     brands: ['Tramontina', 'Sil', 'Lorenzetti', 'Zagonel'],
     menu: 'Elétrica',
@@ -150,21 +153,21 @@ const categories = [
     title: 'Materiais Elétricos em Cotia | Incona',
     description: 'Cabos, conduítes, disjuntores, interruptores, conduletes, refletores e luminárias em Cotia. Monte sua lista de materiais elétricos com a Incona.',
     summary: 'Cabos, disjuntores, interruptores, conduletes, luminárias e outros materiais elétricos.',
-    h1: 'Materiais elétricos e iluminação em Cotia',
+    h1: 'Materiais elétricos e iluminação',
     intro: [
       'Da infraestrutura elétrica aos detalhes de iluminação, encontre materiais para diferentes etapas da instalação.',
       'Na Incona você encontra cabos, conduítes, disjuntores, interruptores, conduletes, refletores, painéis e luminárias para obras, reformas e manutenção.',
     ],
     sections: [
-      { h2: 'Materiais Elétricos em Geral', media: [foto('cabos-sil', 'Expositor de cabos elétricos Sil na Incona'), foto('chuveiros-lorenzetti', 'Chuveiros e duchas Lorenzetti expostos na Incona'), foto('chuveiros-zagonel', 'Chuveiros e duchas Zagonel expostos na Incona')], lead: 'Para montar ou dar manutenção à infraestrutura elétrica da obra.', text: 'A linha informada pela Incona inclui Padrão Enel, conduite, cabos e disjuntores.', items: ['Padrão Enel', 'Conduíte', 'Cabos', 'Disjuntores'] },
-      { h2: 'Interruptores', media: [foto('interruptores-tramontina-liz-aria', 'Interruptores e tomadas Tramontina das linhas Liz e Aria na Incona')], lead: 'Os detalhes da instalação elétrica também fazem parte do acabamento do ambiente.', text: 'Consulte opções das linhas Aria e Liz, além de conduletes, conforme a linha comercializada pela Incona.', items: ['Linha Aria', 'Linha Liz', 'Conduletes'] },
-      { h2: 'Luminárias', lead: 'Iluminação funcional ou de acabamento para diferentes espaços da casa e da obra.', text: 'Entre as opções estão Sciaza, refletores, painéis e slim.', items: ['Sciaza', 'Refletores', 'Painéis', 'Slim'] },
+      { h2: 'Materiais Elétricos em Geral', media: [item('elet-gerais', 'Cabos, quadro de disjuntores, conduítes, fita isolante, conectores e alicate')], lead: 'Para montar ou dar manutenção à infraestrutura elétrica da obra.', text: 'A linha informada pela Incona inclui Padrão Enel, conduite, cabos e disjuntores.', items: ['Padrão Enel', 'Conduíte', 'Cabos', 'Disjuntores'] },
+      { h2: 'Interruptores', media: [item('elet-interruptores', 'Interruptores e tomadas em branco, preto, cinza e dourado')], lead: 'Os detalhes da instalação elétrica também fazem parte do acabamento do ambiente.', text: 'Consulte opções das linhas Aria e Liz, além de conduletes, conforme a linha comercializada pela Incona.', items: ['Linha Aria', 'Linha Liz', 'Conduletes'] },
+      { h2: 'Luminárias', media: [item('elet-luminarias', 'Pendentes, plafons, spots, arandela e lâmpadas LED')], lead: 'Iluminação funcional ou de acabamento para diferentes espaços da casa e da obra.', text: 'Entre as opções estão Sciaza, refletores, painéis e slim.', items: ['Sciaza', 'Refletores', 'Painéis', 'Slim'] },
     ],
     closing: { title: 'Precisa montar sua lista de materiais elétricos?', text: 'Envie os itens pelo WhatsApp e fale diretamente com a equipe da Incona.', cta: 'Consultar materiais elétricos' },
     whatsMsg: 'Olá! Vim pelo site e gostaria de consultar materiais elétricos.',
   },
   {
-    slug: 'acabamento', color: '#a4532a', ink: '#ffffff', object: 'obj-acabamento',
+    slug: 'acabamento', color: '#00416b', ink: '#ffffff', object: 'obj-acabamento',
     // Marcas confirmadas pelo planejamento e pelas fotos da loja
     brands: ['Roca', 'Celite', 'Logasa', 'Incepa', 'Rorato', 'Crismetal', 'MGM', 'Cozimax', 'Astra', 'Proex', 'Jap', 'Epex', 'Meu Rodapé'],
     menu: 'Acabamento',
@@ -172,7 +175,7 @@ const categories = [
     title: 'Pisos, Louças e Acabamento em Cotia | Incona',
     description: 'Pisos, porcelanatos, esquadrias, gabinetes, pias, louças, cubas, tanques e decorativos em Cotia. Roca, Celite, Logasa e mais na Incona.',
     summary: 'Pisos, esquadrias, gabinetes, pias, louças, cubas, tanques e elementos decorativos.',
-    h1: 'Pisos, louças e acabamento em Cotia',
+    h1: 'Pisos, louças e acabamento',
     intro: [
       'Chegou a hora de transformar a obra em casa?',
       'Na Incona você também encontra produtos para as etapas de acabamento: pisos, esquadrias, gabinetes, pias, louças, cubas, tanques e elementos decorativos.',
@@ -191,7 +194,7 @@ const categories = [
     whatsMsg: 'Olá! Vim pelo site e gostaria de falar sobre acabamento.',
   },
   {
-    slug: 'hidraulica', color: '#0e6f95', ink: '#ffffff', object: 'obj-hidraulica',
+    slug: 'hidraulica', color: '#00416b', ink: '#ffffff', object: 'obj-hidraulica',
     // Marcas confirmadas pelo planejamento e pelas fotos da loja
     brands: ['Tigre', 'Krona', 'Estrela'],
     menu: 'Hidráulica',
@@ -199,24 +202,23 @@ const categories = [
     title: 'Materiais Hidráulicos em Cotia | Incona',
     description: 'Tubos e conexões Tigre e Krona, grelhas, sifões, ralos, válvulas, calhas e caixas de passagem em Cotia. Envie sua lista para a Incona.',
     summary: 'Tubos, conexões, grelhas, sifões, ralos, válvulas, calhas e caixas de passagem.',
-    h1: 'Materiais hidráulicos em Cotia',
+    h1: 'Materiais hidráulicos',
     intro: [
       'Instalação, reforma ou manutenção: encontre materiais hidráulicos para diferentes necessidades da obra.',
       'Na Incona você encontra grelhas, sifões, ralos, válvulas, calhas, tubos, conexões e caixas de passagem.',
     ],
     sections: [
-      { h2: 'Grelhas', lead: 'Para captação e escoamento em diferentes áreas da construção.', text: 'Consulte opções de grelhas coletoras, de alumínio e de ferro.', items: ['Grelhas coletoras', 'Grelhas de alumínio', 'Grelhas de ferro'] },
-      { h2: 'Acessórios Hidráulicos', lead: 'Peças pequenas podem fazer uma grande diferença no funcionamento da instalação.', text: 'Encontre itens como sifão, ralos lineares e válvulas de retenção.', items: ['Sifão', 'Ralos lineares', 'Válvulas de retenção'] },
-      { h2: 'Calhas', lead: 'Soluções para condução de água e proteção da construção.', text: 'A linha inclui calhas galvanizadas e em PVC.', items: ['Calhas galvanizadas', 'Calhas em PVC'] },
-      { h2: 'Tubos e Conexões', lead: 'Produtos para diferentes pontos da instalação hidráulica.', text: 'A Incona trabalha com tubos e conexões Tigre e Krona.', items: ['Tigre', 'Krona'] },
-      { h2: 'Caixas de Passagem', lead: 'Para organização e acesso aos sistemas da construção.', text: 'Consulte opções de cimento, Estrela, Tigre e Krona.', items: ['Cimento', 'Estrela', 'Tigre', 'Krona'] },
+      { h2: 'Grelhas', media: [item('hidr-grelhas', 'Grelhas e ralos lineares de inox e alumínio')], lead: 'Para captação e escoamento em diferentes áreas da construção.', text: 'Consulte opções de grelhas coletoras, de alumínio e de ferro.', items: ['Grelhas coletoras', 'Grelhas de alumínio', 'Grelhas de ferro'] },
+      { h2: 'Acessórios Hidráulicos', media: [item('hidr-acessorios', 'Registros, sifões, flexíveis, válvulas, veda-rosca e conexões')], lead: 'Peças pequenas podem fazer uma grande diferença no funcionamento da instalação.', text: 'Encontre itens como sifão, ralos lineares e válvulas de retenção.', items: ['Sifão', 'Ralos lineares', 'Válvulas de retenção'] },
+      { h2: 'Calhas', media: [item('hidr-calhas', 'Calhas, condutores e conexões em PVC e metal')], lead: 'Soluções para condução de água e proteção da construção.', text: 'A linha inclui calhas galvanizadas e em PVC.', items: ['Calhas galvanizadas', 'Calhas em PVC'] },
+      { h2: 'Tubos e Conexões', media: [item('hidr-tubos', 'Tubos e conexões de PVC soldável e esgoto')], lead: 'Produtos para diferentes pontos da instalação hidráulica.', text: 'A Incona trabalha com tubos e conexões Tigre e Krona.', items: ['Tigre', 'Krona'] },
+      { h2: 'Caixas de Passagem', media: [item('hidr-caixas', 'Caixas de passagem, de inspeção e de gordura em concreto e plástico')], lead: 'Para organização e acesso aos sistemas da construção.', text: 'Consulte opções de cimento, Estrela, Tigre e Krona.', items: ['Cimento', 'Estrela', 'Tigre', 'Krona'] },
     ],
     closing: { title: 'Está montando ou reformando a instalação hidráulica?', text: 'Envie sua lista para a Incona e consulte nossa equipe sobre os produtos disponíveis.', cta: 'Enviar lista pelo WhatsApp' },
     whatsMsg: 'Olá! Vim pelo site e gostaria de enviar minha lista de materiais hidráulicos.',
-    gallery: [photos.interior],
   },
   {
-    slug: 'basico', color: '#5c666e', ink: '#ffffff', object: 'obj-basico',
+    slug: 'basico', color: '#4a555d', ink: '#ffffff', object: 'obj-basico',
     // Marcas confirmadas pelo planejamento e pelas fotos da loja
     brands: ['Concretblocos', 'Infibra'],
     menu: 'Básico',
@@ -224,7 +226,7 @@ const categories = [
     title: 'Materiais para Construção em Cotia | Incona',
     description: 'Blocos, tijolos, cimento, argamassa, areia, pedra, madeira, telhas, ferragens e artefatos de cimento em Cotia. Peça seu orçamento na Incona.',
     summary: 'Artefatos de cimento, blocos, tijolos, sacaria, material a granel, madeira, telhas e ferragem.',
-    h1: 'Materiais básicos para construção em Cotia',
+    h1: 'Materiais básicos para construção',
     intro: [
       'Toda obra precisa de uma boa base.',
       'Na Incona você encontra materiais para começar, estruturar e dar continuidade à construção: artefatos de cimento, blocos, tijolos, sacaria, materiais a granel, madeira, telhas e ferragens.',
@@ -232,21 +234,24 @@ const categories = [
     ],
     sections: [
       { h2: 'Artefatos de Cimento', lead: 'Produtos para infraestrutura, áreas externas e diferentes etapas da construção.', text: 'A linha informada pela Incona inclui tubos para poço, tubos pluviais, piso intertravado, paviés, guias e pedra para jardim.', items: ['Tubos para poço', 'Tubos pluviais', 'Piso intertravado', 'Paviés', 'Guias', 'Pedra para jardim'] },
-      { h2: 'Blocos e Tijolos', lead: 'Materiais para levantar, dividir e estruturar diferentes tipos de construção.', text: 'Consulte opções de cerâmicos, cimento, estruturais e tijolo aparente. Os blocos comercializados pela Incona são fabricados pela Concretblocos, empresa do mesmo grupo.', items: ['Cerâmicos', 'Cimento', 'Estruturais', 'Tijolo aparente'] },
-      { h2: 'Sacaria', lead: 'Materiais presentes em diferentes etapas, da preparação ao assentamento e acabamento da obra.', text: 'A linha inclui argamassa, cimento, graute e massa pronta.', items: ['Argamassa', 'Cimento', 'Graute', 'Massa pronta'] },
-      { h2: 'Material a Granel', lead: 'Para preparar bases, concretos, assentamentos e outras etapas da construção.', text: 'Consulte areia, pedra, pedrisco e pó de pedra.', items: ['Areia', 'Pedra', 'Pedrisco', 'Pó de pedra'] },
+      { h2: 'Blocos e Tijolos', media: [loja('slider3', 'Paletes de blocos de concreto na Incona', 750, 516), loja('basico2', 'Tijolos cerâmicos em paletes na Incona')], lead: 'Materiais para levantar, dividir e estruturar diferentes tipos de construção.', text: 'Consulte opções de cerâmicos, cimento, estruturais e tijolo aparente. Os blocos comercializados pela Incona são fabricados pela Concretblocos, empresa do mesmo grupo.', items: ['Cerâmicos', 'Cimento', 'Estruturais', 'Tijolo aparente'] },
+      { h2: 'Sacaria', media: [loja('basico6', 'Sacos de cimento e argamassa empilhados na Incona')], lead: 'Materiais presentes em diferentes etapas, da preparação ao assentamento e acabamento da obra.', text: 'A linha inclui argamassa, cimento, graute e massa pronta.', items: ['Argamassa', 'Cimento', 'Graute', 'Massa pronta'] },
+      { h2: 'Material a Granel', media: [loja('basico5', 'Areia e pedra a granel na Incona')], lead: 'Para preparar bases, concretos, assentamentos e outras etapas da construção.', text: 'Consulte areia, pedra, pedrisco e pó de pedra.', items: ['Areia', 'Pedra', 'Pedrisco', 'Pó de pedra'] },
       { h2: 'Madeira Pinus', lead: 'Madeira para diferentes aplicações provisórias e permanentes durante a obra.', text: 'A linha informada inclui tábuas, sarrafos e pontaletes.', items: ['Tábuas', 'Sarrafos', 'Pontaletes'] },
       { h2: 'Madeira para Telhado', lead: 'Produtos para compor diferentes partes da estrutura do telhado.', text: 'Consulte caibros, vigas e pranchas.', items: ['Caibros', 'Vigas', 'Pranchas'] },
-      { h2: 'Telhas', lead: 'Opções para cobertura e diferentes necessidades da construção.', text: 'A linha inclui Infibra, translúcidas e cerâmicas.', items: ['Infibra', 'Translúcidas', 'Cerâmicas'] },
-      { h2: 'Ferragem', lead: 'Elementos utilizados em diferentes etapas estruturais da obra.', text: 'Consulte opções de colunas e sapatas.', items: ['Colunas', 'Sapatas'] },
+      { h2: 'Telhas', media: [loja('basico3', 'Telhas onduladas de fibrocimento na Incona')], lead: 'Opções para cobertura e diferentes necessidades da construção.', text: 'A linha inclui Infibra, translúcidas e cerâmicas.', items: ['Infibra', 'Translúcidas', 'Cerâmicas'] },
+      { h2: 'Ferragem', media: [loja('basico1', 'Colunas e armações de ferro na Incona')], lead: 'Elementos utilizados em diferentes etapas estruturais da obra.', text: 'Consulte opções de colunas e sapatas.', items: ['Colunas', 'Sapatas'] },
     ],
     closing: { title: 'Começando uma obra ou precisa repor material?', text: 'Envie sua lista pelo WhatsApp. A equipe da Incona ajuda você a consultar os itens necessários para a próxima etapa.', cta: 'Pedir orçamento' },
     whatsMsg: 'Olá! Vim pelo site e gostaria de pedir um orçamento de materiais básicos.',
+    // Galeria abaixo dos itens: mais produtos, o pátio de origem e as entregas
     gallery: [
-      photos.blocos, photos.tijolos,
-      ...['basico1.jpg', 'basico2.jpg', 'basico3.jpg', 'basico4.jpg', 'basico5.jpg', 'basico6.jpg'].map((f, i) => ({
-        src: `${IMG}/${f.replace('.jpg', '.webp')}`, alt: `Material básico para construção disponível na Incona – foto ${i + 1}`,
-      })),
+      { src: `${IMG}/basico4.webp`, alt: 'Paletes de tijolos cerâmicos no pátio da Incona' },
+      { src: `${IMG}/slider6.webp`, alt: 'Tijolos cerâmicos empilhados na Incona' },
+      { src: `${IMG}/slider3.webp`, alt: 'Blocos de concreto fabricados pela Concretblocos' },
+      { src: '/assets/sobre/1-artefatos.webp', alt: 'Pátio da antiga Incona Artefatos com blocos de concreto' },
+      { src: `${IMG}/slider4.webp`, alt: 'Caminhões de entrega da Incona em Cotia e região' },
+      { src: `${IMG}/slider5.webp`, alt: 'Prateleiras dentro da loja Incona' },
     ],
   },
 ];
@@ -261,7 +266,7 @@ const brands = [
   { name: 'Krona', logo: 'krona.png', w: 674, h: 190, color: '#e01a22', line: 'Tubos e conexões' },
   { name: 'Roca', logo: 'roca.svg', w: 141, h: 72, color: '#211e1e', line: 'Louças e metais' },
   { name: 'Celite', logo: 'celite.svg', w: 128, h: 45, color: '#00675a', line: 'Louças sanitárias' },
-  { name: 'Logasa', logo: 'logasa.png', w: 145, h: 45, color: '#f2971c', bg: '#f2971c', line: 'Louças e tanques' },
+  { name: 'Logasa', white: true, logo: 'logasa.png', w: 145, h: 45, color: '#f2971c', bg: '#f2971c', line: 'Louças e tanques' },
   { name: 'Famastil', logo: 'famastil.svg', w: 170, h: 30, color: '#ea5a26', line: 'Ferramentas manuais' },
   { name: 'Vedacit', logo: 'vedacit.svg', w: 129, h: 30, color: '#ffb919', bg: '#ffb919', line: 'Impermeabilizantes' },
   { name: 'Incepa', logo: 'incepa.jpg', w: 500, h: 500, color: '#0072bc', bg: '#0072bc', line: 'Cubas e louças' },
