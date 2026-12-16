@@ -14,8 +14,9 @@
   --branco: #fff;
   --wa: #0f7d3f;          /* só nos botões de WhatsApp (5,2:1 com branco) */
   --wa-escuro: #0b6633;
-  --display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
-  --body: 'Barlow', system-ui, sans-serif;
+  /* Fonte da marca: Fieldwork (paga). Quando os arquivos web chegarem, declarar @font-face 'Fieldwork' aqui; até lá vale a Figtree */
+  --display: 'Fieldwork', 'Figtree', system-ui, sans-serif;
+  --body: 'Fieldwork', 'Figtree', system-ui, sans-serif;
   --step--1: .875rem;
   --step-0: 1.0625rem;
   --step-1: 1.3rem;
