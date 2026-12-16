@@ -27,12 +27,12 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 150px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; font: 400 var(--step-0)/1.6 var(--body); color: var(--texto); background: var(--branco); -webkit-font-smoothing: antialiased; }
+body { margin: 0; font: 500 var(--step-0)/1.6 var(--body); letter-spacing: .025em; /* Figtree mais larga e encorpada, perto da Fieldwork */ color: var(--texto); background: var(--branco); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
 a { color: var(--azul-texto); text-underline-offset: .2em; }
 a:hover { color: var(--marinho); }
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--display); color: var(--marinho); margin: 0 0 .45em; letter-spacing: -.005em; }
+h1, h2, h3 { font-family: var(--display); color: var(--marinho); margin: 0 0 .45em; letter-spacing: .015em; }
 h1 { font-size: var(--step-4); font-weight: 800; line-height: 1.02; }
 h2 { font-size: var(--step-3); font-weight: 800; line-height: 1.08; }
 h3 { font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
@@ -55,9 +55,10 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .menu-btn .ic { width: 22px; height: 22px; }
 .nav { background: var(--azul); box-shadow: inset 0 -4px 0 var(--marinho); }
 .nav__list { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin-block: 0; justify-content: space-between; }
-.nav__list a { display: block; padding: 12px 8px 14px; color: #fff; text-decoration: none; font: 700 1.02rem var(--display); }
+.nav__list a { display: block; padding: 12px 8px 14px; color: #fff; text-decoration: none; font: 700 1.02rem var(--display); letter-spacing: 0; }
 .nav__list a:hover { color: #fff; background: rgba(0, 0, 0, .12); }
 .nav__list a[aria-current="page"] { color: var(--marinho); background: #fff; }
+@media (min-width: 1061px) and (max-width: 1200px) { .nav__list a { padding-left: 5px; padding-right: 5px; font-size: .9rem; } }
 
 /* Botões: cantos de peça cortada, não pílula */
 .btn { display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 4px; font: 700 1.05rem var(--display); text-decoration: none; border: 2px solid transparent; cursor: pointer; }
@@ -343,7 +344,7 @@ html.fade-js body.saindo { opacity: 0; }
 /* Marcas por categoria: marcas sem logo oficial aparecem como nome em destaque */
 .brand--text { --brand: var(--marinho); }
 .brand--text .brand__logo { background: #fff; }
-.brand__word { font: 800 clamp(1.15rem, 2.2vw, 1.5rem)/1 var(--display); color: var(--marinho); text-align: center; letter-spacing: -.01em; }
+.brand__word { font: 800 clamp(1.15rem, 2.2vw, 1.5rem)/1 var(--display); color: var(--marinho); text-align: center; letter-spacing: .01em; }
 .brand--text .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .cat-brands .brand { position: relative; }
 .cat-brands .brand__name { padding-bottom: 12px; }
