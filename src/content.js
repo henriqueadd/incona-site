@@ -5,8 +5,8 @@ const IMG = '/assets/loja';
 const site = {
   name: 'Incona Materiais para Construção',
   shortName: 'Incona',
-  baseUrl: 'https://www.incona.com.br',
-  publicUrl: 'https://incona.netlify.app', // endereço atual; usado para imagens de compartilhamento e dados do Google
+  baseUrl: 'https://inconamateriais.com',
+  publicUrl: 'https://inconamateriais.com', // endereço atual; usado para imagens de compartilhamento e dados do Google
   tagline: 'Do alicerce ao acabamento, sempre ao seu lado.',
   logo: `${IMG}/logoincona.webp`,
   address: {
